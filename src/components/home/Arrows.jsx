@@ -11,7 +11,6 @@ const createHoldHandler = (action) => ({
   onMouseLeave: () => clearInterval(holdInterval),
 });
 
-// NEXT ARROW
 export const NextArrow = ({ onClick, sliderRef }) => {
   const hold = createHoldHandler(() => sliderRef.current.slickNext());
 
@@ -20,11 +19,12 @@ export const NextArrow = ({ onClick, sliderRef }) => {
       className="slick-next"
       onClick={onClick}
       {...hold}
-    />
+    >
+      ›
+    </div>
   );
 };
 
-// PREV ARROW
 export const PrevArrow = ({ onClick, sliderRef }) => {
   const hold = createHoldHandler(() => sliderRef.current.slickPrev());
 
@@ -33,6 +33,8 @@ export const PrevArrow = ({ onClick, sliderRef }) => {
       className="slick-prev"
       onClick={onClick}
       {...hold}
-    />
+    >
+      ‹
+    </div>
   );
 };

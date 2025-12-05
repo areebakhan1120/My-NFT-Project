@@ -1,12 +1,18 @@
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
+import Slider from "react-slick";
+import { useRef } from "react";
+import { NextArrow, PrevArrow } from "./Arrows";
+import "./HotCollections.css";
 
-const TopSellers = () => {
-    
-    const sliderRef = useRef(null);
-  let settings = {
+const Carousel = ({ items, renderItem, slidesToShow = 4 }) => {
+  const sliderRef = useRef(null);
+
+  const settings = {
     dots: false,
     infinite: true,
     speed: 500,
-    slidesToShow: 4,
+    slidesToShow,
     slidesToScroll: 1,
     responsive: [
       { breakpoint: 1024, settings: { slidesToShow: 2 } },
@@ -16,6 +22,16 @@ const TopSellers = () => {
     nextArrow: <NextArrow sliderRef={sliderRef} />,
     prevArrow: <PrevArrow sliderRef={sliderRef} />,
   };
-}
 
-export default TopSellers;
+  return (
+    <Slider {...settings} ref={sliderRef}>
+      {items.map((item,index) => (
+        <div key={item.id || item.nftId || index}>
+          {renderItem(item)}
+        </div>
+      ))}
+    </Slider>
+  );
+};
+
+export default Carousel;

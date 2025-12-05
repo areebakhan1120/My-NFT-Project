@@ -14,6 +14,8 @@ background-color: white;
   justify-content: center;
   align-items: center;
   cursor: pointer;
+    color: black;
+  user-select: none;
 }
 
 /* Adjust arrow icons  */
@@ -42,4 +44,9 @@ background-color: white;
 
 .slick-slide > div {
   margin: 0 10px;
+}
+
+.carousel-wrapper .slick-slider {
+  position: relative;
+  overflow: visible;
 }

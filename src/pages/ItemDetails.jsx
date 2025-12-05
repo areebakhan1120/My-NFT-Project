@@ -4,28 +4,37 @@ import { Link, useParams } from "react-router-dom";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 
-const ItemDetails = () => {
+const ItemDetails = ({ item: propItem, loading: propLoading }) => {
   const { id } = useParams();
-  const [item, setItem] = useState(null);
-  const [loading, setLoading] = useState(true);
+
+
+  const [item, setItem] = useState(propItem || null);
+  const [loading, setLoading] = useState(propLoading || !propItem);
+
 
   useEffect(() => {
-    const fetchItem = async () => {
-      setLoading(true);
-      try {
-        const res = await fetch(
-          `https://us-central1-nft-cloud-functions.cloudfunctions.net/itemDetails?nftId=${id}`
-        );
-        const data = await res.json();
-        setItem(data);
-      } catch (err) {
-        console.error("Failed to load item details:", err);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchItem();
-  }, [id]);
+    if (!propItem && id) {
+      const fetchItem = async () => {
+        setLoading(true);
+        try {
+          const res = await fetch(
+            `https://us-central1-nft-cloud-functions.cloudfunctions.net/itemDetails?nftId=${id}`
+          );
+          const data = await res.json();
+          setItem(data);
+        } catch (err) {
+          console.error(err);
+        } finally {
+          setLoading(false);
+        }
+      };
+      fetchItem();
+    }
+  }, [id, propItem]);
+
+  if (!item && !loading) return null;
+
+
 
   return (
     <div id="wrapper">
@@ -74,7 +83,7 @@ const ItemDetails = () => {
                           {loading ? (
                             <Skeleton circle height={50} width={50} />
                           ) : (
-                            <Link to="/author">
+                            <Link to={`/author/${item.ownerId}`}>
                               <img
                                 className="lazy"
                                 src={item.ownerImage}
@@ -88,7 +97,7 @@ const ItemDetails = () => {
                           {loading ? (
                             <Skeleton width={100} />
                           ) : (
-                            <Link to="/author">{item.ownerName}</Link>
+                            <Link to={`/author/${item.ownerId}`}>{item.ownerName}</Link>
                           )}
                         </div>
                       </div>
@@ -104,7 +113,7 @@ const ItemDetails = () => {
                           {loading ? (
                             <Skeleton circle height={50} width={50} />
                           ) : (
-                            <Link to="/author">
+                            <Link to={`/author/${item.creatorId}`}>
                               <img
                                 className="lazy"
                                 src={item.creatorImage}
@@ -118,7 +127,7 @@ const ItemDetails = () => {
                           {loading ? (
                             <Skeleton width={100} />
                           ) : (
-                            <Link to="/author">{item.creatorName}</Link>
+                            <Link to={`/author/${item.creatorId}`}>{item.creatorName}</Link>
                           )}
                         </div>
                       </div>
