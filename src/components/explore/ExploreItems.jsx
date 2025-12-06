@@ -35,9 +35,7 @@ const ExploreItems = () => {
   };
 
   const loadMore = () => setVisibleCount((prev) => prev + 4);
-
   const visibleItems = collections.slice(0, visibleCount);
-
   const skeletonCount = 8
 
   return (
